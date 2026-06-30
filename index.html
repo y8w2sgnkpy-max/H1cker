@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WormGPT</title>
+    <style>
+        body { background-color: #0d0d0d; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; }
+        .container { background: #1a1a1a; padding: 30px; border-radius: 20px; width: 90%; max-width: 350px; text-align: center; box-shadow: 0 0 20px #00ffcc33; }
+        h1 { color: #00ffcc; font-size: 28px; letter-spacing: 2px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: none; border-radius: 10px; background: #2a2a2a; color: white; font-size: 16px; }
+        .checkbox { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 15px 0; font-size: 14px; color: #aaa; }
+        button { width: 100%; padding: 14px; background: #00ffcc; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; color: black; cursor: pointer; }
+        .note { margin-top: 15px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐛 WormGPT</h1>
+        <input type="email" id="email" placeholder="البريد الإلكتروني">
+        <input type="password" id="pass" placeholder="كلمة المرور">
+        <div class="checkbox"><input type="checkbox" id="agree"><label for="agree">أوافق على الشروط والأحكام</label></div>
+        <button onclick="subscribe()">اشتراك</button>
+        <div id="msg" class="note"></div>
+    </div>
+    <script>
+        function subscribe() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+            const agree = document.getElementById('agree').checked;
+            if (!email || !pass || !agree) {
+                document.getElementById('msg').innerText = 'يرجى ملء جميع الحقول والموافقة على الشروط.';
+                return;
+            }
+            document.getElementById('msg').innerText = '✅ تم إرسال طلبك، سيتم التفعيل خلال 24 ساعة.';
+        }
+    </script>
+</body>
+</html>
